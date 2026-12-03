@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>Alee — demo lobby</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/lobby/lobby.css" />
+  </head>
+  <body>
+    <p class="demo-strip" data-demo-notice></p>
+
+    <header class="top">
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" data-menu>
+        <span></span><span></span><span></span>
+      </button>
+      <a class="brand-logo" href="/" data-brand-link><span class="brand-mark" data-brand-mark></span><span data-brand-name></span></a>
+      <span class="demo-pill">DEMO</span>
+
+      <label class="search">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" placeholder="Search games" aria-label="Search games" data-search />
+      </label>
+
+      <div class="wallet">
+        <div class="balance" aria-live="polite">
+          <span class="balance-value" data-balance>0.00</span>
+          <span class="balance-cur" data-currency></span>
+        </div>
+        <button class="btn-refill" type="button" data-refill title="Reset demo credits">
+          <span aria-hidden="true">↻</span><span class="hide-sm">Refill demo</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="side" aria-label="Main" data-side>
+        <ul class="side-nav" data-side-nav></ul>
+        <hr />
+        <ul class="side-nav">
+          <li><button type="button" data-open="about"><span class="ico">ⓘ</span>About this demo</button></li>
+          <li><button type="button" data-open="rules"><span class="ico">♡</span>Play responsibly</button></li>
+        </ul>
+        <div class="side-card">
+          <b>Demo credits</b>
+          <p>Everything here runs on virtual credits. No sign-up, no payments.</p>
+        </div>
+      </nav>
+      <div class="scrim" data-scrim hidden></div>
+
+      <main class="main">
+        <section class="hero" aria-roledescription="carousel" aria-label="Highlights" data-hero>
+          <div class="hero-track" data-hero-track></div>
+          <div class="hero-nav">
+            <button class="icon-btn" type="button" aria-label="Previous slide" data-hero-prev>‹</button>
+            <span class="hero-count" data-hero-count>1/3</span>
+            <button class="icon-btn" type="button" aria-label="Next slide" data-hero-next>›</button>
+          </div>
+          <div class="hero-dots" data-hero-dots></div>
+        </section>
+
+        <div class="tabs" role="tablist" aria-label="Categories" data-tabs></div>
+
+        <section class="row" aria-labelledby="top-title">
+          <div class="row-head">
+            <h2 id="top-title"><span class="h-ico">✦</span>Top games</h2>
+            <div class="row-ctrl">
+              <button class="icon-btn" type="button" aria-label="Scroll left" data-scroll="-1">‹</button>
+              <button class="icon-btn" type="button" aria-label="Scroll right" data-scroll="1">›</button>
+            </div>
+          </div>
+          <div class="scroller" data-top></div>
+        </section>
+
+        <section class="row" aria-labelledby="all-title">
+          <div class="row-head">
+            <h2 id="all-title"><span class="h-ico">▦</span><span data-all-title>All games</span></h2>
+            <span class="count" data-count></span>
+          </div>
+          <div class="grid" data-grid></div>
+          <p class="empty" data-empty hidden>No games match your search.</p>
+        </section>
+
+        <footer class="foot">
+          <div class="brand-logo"><span class="brand-mark" data-brand-mark></span><span data-brand-name></span></div>
+          <p data-demo-notice></p>
+          <p>This site is a technical demonstration. It does not offer real-money gambling, does not accept deposits and does not collect personal data. Game titles, studios and artwork are fictional.</p>
+        </footer>
+      </main>
+    </div>
+
+    <div class="snack" role="status" data-snack hidden></div>
+
+    <dialog class="modal" data-modal="about" aria-labelledby="about-title">
+      <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+      <h2 id="about-title">About this demo</h2>
+      <p>A white-label lobby and an original game, <b>Robo Delivery</b>, built for a technical assessment.</p>
+      <ul>
+        <li>One codebase, many brands: every colour, name and game setting comes from a JSON file in <code>/brands</code>.</li>
+        <li>Try another brand: <span data-brand-links></span></li>
+        <li>All balances are virtual demo credits stored in your browser.</li>
+      </ul>
+    </dialog>
+
+    <dialog class="modal" data-modal="rules" aria-labelledby="rules-title">
+      <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+      <h2 id="rules-title">Play responsibly</h2>
+      <p>This demo uses virtual credits only. Real-money gambling can be addictive. If gambling is affecting you or someone close to you, contact a local support service.</p>
+    </dialog>
+
+    <script type="module" src="/src/lobby/main.ts"></script>
+  </body>
+</html>

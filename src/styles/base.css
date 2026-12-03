@@ -1,0 +1,58 @@
+/* Shared by the landing page and the game. Colours come from the brand via CSS variables. */
+:root {
+  --c-bg: #0e1a1f;
+  --c-surface: #15262d;
+  --c-surface-alt: #1d333b;
+  --c-text: #eaf4f2;
+  --c-text-muted: #8fa9a6;
+  --c-primary: #2ec4b6;
+  --c-primary-text: #06201d;
+  --c-accent: #ff9f1c;
+  --c-danger: #ff5a5f;
+  --c-success: #7be495;
+  --font: system-ui, sans-serif;
+  --line: color-mix(in srgb, var(--c-text) 10%, transparent);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--font);
+  background: var(--c-bg);
+  color: var(--c-text);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; border: 0; cursor: pointer; background: none; color: inherit; }
+button:disabled { cursor: not-allowed; opacity: 0.45; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.brand-logo { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+.brand-mark { color: var(--c-primary); font-size: 0.9em; }
+.demo-pill {
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--c-primary-text);
+  background: var(--c-accent);
+}
+.ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--c-surface-alt);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

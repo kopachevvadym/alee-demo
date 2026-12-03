@@ -1,0 +1,36 @@
+{
+  "id": "alee",
+  "name": "Alee",
+  "tagline": "Play for fun. Demo credits only.",
+  "gameTitle": "Robo Delivery",
+  "colors": {
+    "bg": "#0E1A1F",
+    "surface": "#15262D",
+    "surfaceAlt": "#1D333B",
+    "text": "#EAF4F2",
+    "textMuted": "#8FA9A6",
+    "primary": "#2EC4B6",
+    "primaryText": "#06201D",
+    "accent": "#FF9F1C",
+    "danger": "#FF5A5F",
+    "success": "#7BE495"
+  },
+  "font": {
+    "family": "'Manrope', system-ui, sans-serif",
+    "url": "https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap"
+  },
+  "logo": { "text": "alee", "mark": "◆" },
+  "game": {
+    "character": "robot",
+    "defaultDifficulty": "medium",
+    "startingBalance": 1000,
+    "quickStakes": [1, 5, 10, 25],
+    "minStake": 0.1,
+    "maxStake": 200,
+    "rtp": 0.97,
+    "bonusAfterRounds": 2,
+    "bonusAmount": 500
+  },
+  "currencyLabel": "DEMO",
+  "demoNotice": "Demo mode — virtual credits, simulated results. No real money involved."
+}
