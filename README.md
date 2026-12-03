@@ -7,6 +7,18 @@ registration, no deposits, no payments and no personal data anywhere in the code
 - **Live demo:** https://demo-game.kopachev.life
 - **Lobby:** `/` · **Game:** `/game.html` · **Second brand:** `/?brand=volt`
 
+## Preview
+
+![Lobby](docs/screenshots/lobby-desktop.webp)
+
+| Robo Delivery | Simulated bonus |
+| --- | --- |
+| ![Game](docs/screenshots/game-desktop.webp) | ![Bonus pop-up](docs/screenshots/bonus-desktop.webp) |
+
+| Second brand (`?brand=volt`) | Mobile lobby | Mobile game |
+| --- | --- | --- |
+| ![Volt brand](docs/screenshots/lobby-volt.webp) | <img src="docs/screenshots/lobby-mobile.webp" alt="Mobile lobby" width="260"> | <img src="docs/screenshots/game-mobile.webp" alt="Mobile game" width="260"> |
+
 ## Stack
 
 | Layer | Choice | Why |
