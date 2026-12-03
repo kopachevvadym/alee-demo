@@ -22,7 +22,8 @@ export interface BrandConfig {
     danger: string;
     success: string;
   };
-  font: { family: string; url?: string };
+  /** `display` is used for headings; `url` may load both families. */
+  font: { family: string; display?: string; url?: string };
   logo: { text: string; mark?: string };
   game: {
     character: "robot";

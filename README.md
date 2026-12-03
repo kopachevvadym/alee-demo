@@ -44,12 +44,24 @@ npm run build        # static site in dist/
 brands/              one JSON per brand: name, logo, colours, font, game settings
 src/core/            game engine (no DOM): difficulty tables, outcomes, session state machine
 src/game/            game page: controller (main.ts), PixiJS scene, sound, styles
+src/art/             shared original SVG cover and promotional illustrations
 src/lobby/           lobby page: catalogue, carousel, filters, SVG artwork
 src/brand/           brand loading, CSS theming, demo wallet (localStorage)
 src/styles/          shared base styles
 tests/               Vitest unit tests
 tests/e2e/           Playwright end-to-end tests
 ```
+
+## Visual assets
+
+The arcade-style art is original and rendered locally: 12 illustrated game covers,
+three promotional illustrations (robot, bonus chest, theme kit), plus layered
+PixiJS artwork for the street, vehicles, checkpoints, robot and destination.
+The robot artwork follows each brand's palette and the same chest is reused in
+the bonus dialog. No external game artwork, image CDNs or raster texture packs
+are required.
+
+See the [asset preview](docs/asset-preview.png) for the shared illustration library.
 
 ## Adding a brand
 

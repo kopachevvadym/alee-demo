@@ -11,6 +11,7 @@
   --c-danger: #ff5a5f;
   --c-success: #7be495;
   --font: system-ui, sans-serif;
+  --font-display: var(--font);
   --line: color-mix(in srgb, var(--c-text) 10%, transparent);
   color-scheme: dark;
 }

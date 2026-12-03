@@ -1,7 +1,9 @@
 import { applyTheme, formatCredits, listBrands, loadBrand, withBrand } from "../brand/load";
 import { loadBalance, resetBalance } from "../brand/wallet";
-import { motifSvg, robotSvg } from "./art";
+import { multiplierTable, DIFFICULTIES, DIFFICULTY_ORDER } from "../core/difficulty";
+import { bonusSvg, brandKitSvg, motifSvg, robotSvg } from "./art";
 import { CATEGORIES, GAMES, type Category, type GameEntry } from "./games";
+import { coin, icon, type IconName } from "./icons";
 
 const $ = <T extends Element = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 const $$ = <T extends Element = HTMLElement>(sel: string) => [...document.querySelectorAll<T>(sel)];
@@ -10,19 +12,27 @@ const brand = loadBrand();
 applyTheme(brand);
 document.title = `${brand.name} — demo lobby`;
 
-/* ───────── branding ───────── */
+const studio = (s: string) => s.replace("{brand}", brand.name);
+const topMultiplier = Math.max(...DIFFICULTY_ORDER.map((id) => multiplierTable(DIFFICULTIES[id], brand.game.rtp).at(-1)!));
+
+/* ───────── branding & icons ───────── */
 $$("[data-brand-name]").forEach((el) => (el.textContent = brand.logo.text));
 $$("[data-brand-mark]").forEach((el) => (el.textContent = brand.logo.mark ?? ""));
 $$("[data-currency]").forEach((el) => (el.textContent = brand.currencyLabel));
 $$("[data-demo-notice]").forEach((el) => (el.textContent = brand.demoNotice));
 $$<HTMLAnchorElement>("[data-brand-link]").forEach((a) => (a.href = withBrand("/")));
+$$("[data-icon]").forEach((el) => (el.outerHTML = icon(el.dataset.icon as IconName)));
+$$("[data-coin]").forEach((el) => (el.outerHTML = coin()));
 $("[data-brand-links]").innerHTML = listBrands()
   .map((b) => `<a class="link" href="/?brand=${b.id}">${b.name}</a>`)
   .join(" · ");
 
 /* ───────── wallet ───────── */
-const balanceEl = $("[data-balance]");
-const showBalance = () => (balanceEl.textContent = formatCredits(loadBalance(brand)));
+const showBalance = () => {
+  const text = formatCredits(loadBalance(brand));
+  $("[data-balance]").textContent = text;
+  $("[data-balance-mirror]").textContent = `${text} ${brand.currencyLabel}`;
+};
 showBalance();
 window.addEventListener("pageshow", showBalance); // back from the game via bfcache
 $("[data-refill]").addEventListener("click", () => {
@@ -36,84 +46,91 @@ interface Slide {
   kicker: string;
   title: string;
   text: string;
-  cta: string;
-  href?: string;
-  open?: string;
+  primary: { label: string; href?: string; open?: string };
+  secondary?: { label: string; href?: string; open?: string };
+  stats?: [string, string][];
   art: string;
-  tone: [string, string];
+  glow: string;
 }
+const gameHref = withBrand("/game.html");
 const slides: Slide[] = [
   {
     kicker: `${brand.name} Original`,
     title: brand.gameTitle,
-    text: "Roll the robot across the street, lane by lane. Cash out before the traffic catches up.",
-    cta: "Play demo",
-    href: withBrand("/game.html"),
-    art: robotSvg(220),
-    tone: ["var(--c-primary)", "var(--c-surface)"],
+    text: `Cross the street lane by lane. Multipliers up to ${Math.floor(topMultiplier)}×.`,
+    primary: { label: "Play demo", href: gameHref },
+    art: robotSvg(360, brand.colors),
+    glow: "var(--c-primary)",
   },
   {
     kicker: "Simulated bonus",
     title: `+${formatCredits(brand.game.bonusAmount).replace(/\.00$/, "")} demo credits`,
-    text: `Finish ${brand.game.bonusAfterRounds} rounds of ${brand.gameTitle} to unlock a simulated bonus. Virtual credits, just for fun.`,
-    cta: "Try it",
-    href: withBrand("/game.html"),
-    art: `<div class="hero-emoji" aria-hidden="true">🎁</div>`,
-    tone: ["var(--c-accent)", "var(--c-surface)"],
+    text: `Play ${brand.game.bonusAfterRounds} rounds to unlock it. Virtual credits only.`,
+    primary: { label: "Try it", href: gameHref },
+    art: bonusSvg(360, brand.colors),
+    glow: "var(--c-accent)",
   },
   {
     kicker: "White-label",
     title: "One codebase, any brand",
-    text: "Colours, names and game settings come from a single JSON file per brand.",
-    cta: "How it works",
-    open: "about",
-    art: `<div class="hero-swatches" aria-hidden="true">${listBrands()
-      .map((b) => `<span style="background:${b.colors.primary}"></span><span style="background:${b.colors.accent}"></span>`)
-      .join("")}</div>`,
-    tone: ["#6b5cff", "var(--c-surface)"],
+    text: "Every colour, font and game setting comes from one JSON file.",
+    primary: { label: "See brands", open: "about" },
+    art: brandKitSvg(brand.colors),
+    glow: "#8B7CFF",
   },
 ];
+
+const action = (a: Slide["primary"], cls: string) =>
+  a.href
+    ? `<a class="${cls}" href="${a.href}">${cls.includes("gold") ? icon("play", 16) : ""}${a.label}</a>`
+    : `<button class="${cls}" type="button" data-open="${a.open}">${a.label}</button>`;
 
 const track = $("[data-hero-track]");
 track.innerHTML = slides
   .map(
     (s, i) => `
-  <article class="slide" style="--t1:${s.tone[0]};--t2:${s.tone[1]}" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}">
+  <article class="slide" style="--glow:${s.glow}" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}">
     <div class="slide-copy">
       <span class="kicker">${s.kicker}</span>
       <h1>${s.title}</h1>
       <p>${s.text}</p>
+      <div class="slide-actions">${action(s.primary, "btn-gold")}${s.secondary ? action(s.secondary, "btn-ghost") : ""}</div>
       ${
-        s.href
-          ? `<a class="btn-cta" href="${s.href}">${s.cta}</a>`
-          : `<button class="btn-cta" type="button" data-open="${s.open}">${s.cta}</button>`
+        s.stats
+          ? `<dl class="slide-stats">${s.stats.map(([v, l]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join("")}</dl>`
+          : ""
       }
     </div>
     <div class="slide-art">${s.art}</div>
   </article>`,
   )
   .join("");
-const dots = $("[data-hero-dots]");
-dots.innerHTML = slides.map((_, i) => `<button type="button" aria-label="Slide ${i + 1}" data-dot="${i}"></button>`).join("");
+const progress = $("[data-hero-dots]");
+progress.innerHTML = slides.map((_, i) => `<button type="button" aria-label="Slide ${i + 1}" data-dot="${i}"><span></span></button>`).join("");
 
+const SLIDE_MS = 7000;
 let current = 0;
 let auto = 0;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function goTo(i: number) {
   current = (i + slides.length) % slides.length;
   track.style.transform = `translateX(-${current * 100}%)`;
   $("[data-hero-count]").textContent = `${current + 1}/${slides.length}`;
-  $$("[data-dot]").forEach((d, j) => d.classList.toggle("on", j === current));
+  $$("[data-dot]").forEach((d, j) => {
+    d.classList.toggle("on", j === current);
+    d.classList.toggle("done", j < current);
+  });
   $$<HTMLElement>(".slide").forEach((s, j) => (s.inert = j !== current));
+  progress.style.setProperty("--slide-ms", `${SLIDE_MS}ms`);
   clearInterval(auto);
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) auto = window.setInterval(() => goTo(current + 1), 6000);
+  if (!reduceMotion) auto = window.setInterval(() => goTo(current + 1), SLIDE_MS);
 }
 $("[data-hero-prev]").addEventListener("click", () => goTo(current - 1));
 $("[data-hero-next]").addEventListener("click", () => goTo(current + 1));
-dots.addEventListener("click", (e) => {
+progress.addEventListener("click", (e) => {
   const d = (e.target as HTMLElement).closest<HTMLElement>("[data-dot]");
   if (d) goTo(Number(d.dataset.dot));
 });
-// swipe
 let startX: number | null = null;
 track.addEventListener("pointerdown", (e) => (startX = e.clientX));
 track.addEventListener("pointerup", (e) => {
@@ -128,13 +145,11 @@ goTo(0);
 let category: Category | "all" = "all";
 let query = "";
 
-const sideNav = $("[data-side-nav]");
-sideNav.innerHTML = CATEGORIES.map(
-  (c) => `<li><button type="button" data-cat="${c.id}"><span class="ico">${c.icon}</span>${c.label}</button></li>`,
+$("[data-side-nav]").innerHTML = CATEGORIES.map(
+  (c) => `<li><button type="button" data-cat="${c.id}">${icon(c.icon)}${c.label}<span class="nav-count">${c.id === "all" ? GAMES.length : GAMES.filter((g) => g.category === c.id).length}</span></button></li>`,
 ).join("");
-const tabs = $("[data-tabs]");
-tabs.innerHTML = CATEGORIES.map(
-  (c) => `<button type="button" role="tab" data-cat="${c.id}"><span class="ico">${c.icon}</span>${c.label}</button>`,
+$("[data-tabs]").innerHTML = CATEGORIES.map(
+  (c) => `<button type="button" role="tab" data-cat="${c.id}">${icon(c.icon, 18)}${c.label}</button>`,
 ).join("");
 
 document.addEventListener("click", (e) => {
@@ -145,9 +160,16 @@ document.addEventListener("click", (e) => {
   renderGames();
   if (b.closest("[data-side]")) $("[data-tabs]").scrollIntoView({ behavior: "smooth", block: "start" });
 });
-$<HTMLInputElement>("[data-search]").addEventListener("input", (e) => {
-  query = (e.target as HTMLInputElement).value.trim().toLowerCase();
+const searchInput = $<HTMLInputElement>("[data-search]");
+searchInput.addEventListener("input", () => {
+  query = searchInput.value.trim().toLowerCase();
   renderGames();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== searchInput && !document.querySelector("dialog[open]")) {
+    e.preventDefault();
+    searchInput.focus();
+  }
 });
 
 const menuBtn = $("[data-menu]");
@@ -166,19 +188,26 @@ menuBtn.addEventListener("click", () => {
 scrim.addEventListener("click", closeMenu);
 
 /* ───────── game cards ───────── */
+function art(g: GameEntry) {
+  return g.motif === "robot" ? robotSvg(320, brand.colors) : motifSvg(g.motif, brand.colors);
+}
+
 function card(entry: GameEntry): string {
-  const g = { ...entry, studio: entry.studio.replace("{brand}", brand.name) };
-  const art = g.motif === "robot" ? robotSvg(140) : motifSvg(g.motif);
+  const g = { ...entry, studio: studio(entry.studio) };
   const playable = Boolean(g.href);
   const tag = playable ? "a" : "button";
   const attrs = playable ? `href="${withBrand(g.href!)}"` : `type="button" data-soon="${g.title}"`;
   return `
-  <${tag} class="card${playable ? " playable" : ""}" ${attrs} style="--g1:${g.colors[0]};--g2:${g.colors[1]}" aria-label="${g.title} by ${g.studio}${playable ? "" : ", coming soon"}">
-    ${g.badge ? `<span class="badge badge-${g.badge}">${g.badge}</span>` : ""}
-    <span class="card-art">${art}</span>
-    <span class="card-title">${g.title}</span>
-    <span class="card-studio">${g.studio}</span>
-    <span class="card-hover"><span class="play-pill">${playable ? "▶ Play demo" : "Coming soon"}</span></span>
+  <${tag} class="card${playable ? " playable" : ""}" ${attrs} aria-label="${g.title} by ${g.studio}${playable ? "" : ", coming soon"}">
+    <span class="card-media" style="--g1:${g.colors[0]};--g2:${g.colors[1]}">
+      ${g.badge ? `<span class="badge badge-${g.badge}">${g.badge}</span>` : ""}
+      <span class="card-art">${art(g)}</span>
+      <span class="card-hover"><span class="play-pill">${playable ? `${icon("play", 14)} Play demo` : "Coming soon"}</span></span>
+    </span>
+    <span class="card-body">
+      <span class="card-title">${g.title}</span>
+      <span class="card-meta"><span class="card-studio">${g.studio}</span><span class="card-status${playable ? " live" : ""}">${playable ? "Playable" : "Preview"}</span></span>
+    </span>
   </${tag}>`;
 }
 
@@ -187,7 +216,7 @@ top.innerHTML = [...GAMES].sort((a, b) => Number(Boolean(b.badge)) - Number(Bool
 
 function renderGames() {
   const list = GAMES.filter(
-    (g) => (category === "all" || g.category === category) && (!query || `${g.title} ${g.studio}`.toLowerCase().includes(query)),
+    (g) => (category === "all" || g.category === category) && (!query || `${g.title} ${studio(g.studio)}`.toLowerCase().includes(query)),
   );
   $("[data-grid]").innerHTML = list.map(card).join("");
   $("[data-empty]").hidden = list.length > 0;
@@ -204,6 +233,14 @@ renderGames();
 $$<HTMLButtonElement>("[data-scroll]").forEach((b) =>
   b.addEventListener("click", () => top.scrollBy({ left: Number(b.dataset.scroll) * top.clientWidth * 0.8, behavior: "smooth" })),
 );
+
+$("[data-view-all]").addEventListener("click", () => {
+  category = "all";
+  query = "";
+  searchInput.value = "";
+  renderGames();
+  $("[data-grid]").scrollIntoView({ behavior: "smooth", block: "start" });
+});
 
 document.addEventListener("click", (e) => {
   const soon = (e.target as HTMLElement).closest<HTMLElement>("[data-soon]");

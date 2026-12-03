@@ -1,3 +1,5 @@
+import type { IconName } from "./icons";
+
 /**
  * Lobby catalogue. Only Robo Delivery is playable; the rest are placeholders that
  * show how the lobby scales. All titles are invented for this demo.
@@ -17,12 +19,12 @@ export interface GameEntry {
   badge?: "new" | "hot";
 }
 
-export const CATEGORIES: { id: Category | "all"; label: string; icon: string }[] = [
-  { id: "all", label: "Lobby", icon: "◇" },
-  { id: "originals", label: "Originals", icon: "✦" },
-  { id: "slots", label: "Slots", icon: "▣" },
-  { id: "instant", label: "Instant win", icon: "⚡" },
-  { id: "table", label: "Table games", icon: "♠" },
+export const CATEGORIES: { id: Category | "all"; label: string; icon: IconName }[] = [
+  { id: "all", label: "Lobby", icon: "lobby" },
+  { id: "originals", label: "Originals", icon: "spark" },
+  { id: "slots", label: "Slots", icon: "slots" },
+  { id: "instant", label: "Instant win", icon: "bolt" },
+  { id: "table", label: "Table games", icon: "spade" },
 ];
 
 export const GAMES: GameEntry[] = [
@@ -36,6 +38,7 @@ export const GAMES: GameEntry[] = [
   { id: "twin-deck", title: "Twin Deck 21", studio: "{brand} Originals", category: "table", colors: ["#118ab2", "#05364a"], motif: "cards" },
   { id: "dice-garden", title: "Dice Garden", studio: "Paperkite", category: "instant", colors: ["#8ac926", "#2f4d0a"], motif: "dice" },
   { id: "starfall", title: "Starfall 243", studio: "Northwind Demo", category: "slots", colors: ["#c77dff", "#3c0f66"], motif: "star", badge: "hot" },
-  { id: "night-shift", title: "Night Shift Hold", studio: "Paperkite", category: "slots", colors: ["#4361ee", "#14215c"], motif: "gem" },
-  { id: "table-pro", title: "Table Pro Roulette", studio: "Northwind Demo", category: "table", colors: ["#2b9348", "#0b3b1c"], motif: "wheel" },
+  { id: "night-shift", title: "Night Shift Hold", studio: "Paperkite", category: "slots", colors: ["#4361ee", "#14215c"], motif: "vault" },
+  { id: "table-pro", title: "Table Pro Roulette", studio: "Northwind Demo", category: "table", colors: ["#2b9348", "#0b3b1c"], motif: "roulette" },
 ];
+
