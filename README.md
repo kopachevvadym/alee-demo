@@ -27,7 +27,14 @@ npm test             # unit tests (game engine)
 npx playwright install chromium   # once
 npm run test:e2e     # builds, serves and runs e2e tests on desktop + Pixel 7
 npm run build        # static site in dist/
+npm run deploy       # build and publish dist/ to the gh-pages branch (GitHub Pages)
 ```
+
+## Deployment
+
+GitHub Pages serves the `gh-pages` branch at **demo-game.kopachev.life** (`public/CNAME`).
+`.github/workflows/deploy.yml` rebuilds and publishes on every push to `main`;
+`npm run deploy` does the same from a local machine.
 
 ## How to review
 
