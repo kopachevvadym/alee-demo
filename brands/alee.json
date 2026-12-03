@@ -4,27 +4,36 @@
   "tagline": "Play for fun. Demo credits only.",
   "gameTitle": "Robo Delivery",
   "colors": {
-    "bg": "#0E1A1F",
-    "surface": "#15262D",
-    "surfaceAlt": "#1D333B",
-    "text": "#EAF4F2",
-    "textMuted": "#8FA9A6",
+    "bg": "#0B0C10",
+    "surface": "#131419",
+    "surfaceAlt": "#1C1E25",
+    "text": "#F4F2ED",
+    "textMuted": "#8D919C",
     "primary": "#2EC4B6",
-    "primaryText": "#06201D",
-    "accent": "#FF9F1C",
-    "danger": "#FF5A5F",
-    "success": "#7BE495"
+    "primaryText": "#04211D",
+    "accent": "#E3B964",
+    "danger": "#F25F5C",
+    "success": "#62E3B0"
   },
   "font": {
     "family": "'Manrope', system-ui, sans-serif",
-    "url": "https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap"
+    "display": "'Sora', 'Manrope', sans-serif",
+    "url": "https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
   },
-  "logo": { "text": "alee", "mark": "◆" },
+  "logo": {
+    "text": "alee",
+    "mark": "◆"
+  },
   "game": {
     "character": "robot",
     "defaultDifficulty": "medium",
     "startingBalance": 1000,
-    "quickStakes": [1, 5, 10, 25],
+    "quickStakes": [
+      1,
+      5,
+      10,
+      25
+    ],
     "minStake": 0.1,
     "maxStake": 200,
     "rtp": 0.97,

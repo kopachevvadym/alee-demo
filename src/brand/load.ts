@@ -23,6 +23,7 @@ export function applyTheme(brand: BrandConfig): void {
     root.style.setProperty(`--c-${kebab(key)}`, value);
   }
   root.style.setProperty("--font", brand.font.family);
+  root.style.setProperty("--font-display", brand.font.display ?? brand.font.family);
   if (brand.font.url && !document.querySelector(`link[data-brand-font]`)) {
     const link = document.createElement("link");
     link.rel = "stylesheet";

@@ -14,6 +14,7 @@ import { loadBalance, resetBalance, saveBalance } from "../brand/wallet";
 import { scenePalette } from "./palette";
 import { Scene } from "./scene/Scene";
 import { Sound } from "./sound";
+import { bonusSvg } from "../art/illustrations";
 
 const $ = <T extends Element = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 const $$ = <T extends Element = HTMLElement>(sel: string) => [...document.querySelectorAll<T>(sel)];
@@ -48,6 +49,7 @@ $$("[data-game-title]").forEach((el) => (el.textContent = brand.gameTitle));
 $$("[data-currency]").forEach((el) => (el.textContent = brand.currencyLabel));
 $$("[data-demo-notice]").forEach((el) => (el.textContent = brand.demoNotice));
 $$<HTMLAnchorElement>("[data-brand-link]").forEach((a) => (a.href = withBrand("/")));
+$("[data-bonus-art]").innerHTML = bonusSvg(240, brand.colors);
 $("[data-bonus-amount]").textContent = `+${formatCredits(brand.game.bonusAmount)}`;
 
 /* ───────── controls ───────── */
